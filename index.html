@@ -135,7 +135,7 @@
                     [=In parallel=], follow these steps:
                     <ol>
                         <li>Wait for the virtual keyboard to be shown by the system.</li>
-                        <li>Call {{VirtualKeyboard/set the virtual keyboard bounding rect}} with the keyboard's OS reported bounding rectangle and the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> rectangle.</li>
+                        <li>Call {{VirtualKeyboard/set the virtual keyboard bounding rect}} with [=this=], the keyboard's OS reported bounding rectangle, and the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> rectangle.</li>
                         <li>[=Fire an event=] named "geometrychange" at [=this=].</li>
                     </ol>
                    </li>
@@ -165,7 +165,7 @@
                     [=In parallel=], follow these steps:
                     <ol>
                         <li>Wait for the virtual keyboard to be hidden by the system.</li>
-                        <li>Call {{VirtualKeyboard/set the virtual keyboard bounding rect}} with the keyboard's OS reported bounding rectangle (which has all 0 values) and the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> rectangle.</li>
+                        <li>Call {{VirtualKeyboard/set the virtual keyboard bounding rect}} with [=this=], the keyboard's OS reported bounding rectangle (which has all 0 values), and the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> rectangle.</li>
                         <li>[=Fire an event=] named "geometrychange" at [=this=].</li>
                     </ol>
                    </li>
@@ -193,17 +193,11 @@
             </dt>
             <dd>
             <p>
-                The attribute reports the intersection of the VK with the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> in client coordinates. Call {{VirtualKeyboard/set the virtual keyboard bounding rect}}.
+                The attribute reports the intersection of the VK with the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> in client coordinates.
                 <p>
                     <p><dfn>set the virtual keyboard bounding rect</dfn></p>
-                    To set the virtual keyboard bounding rect, with |osk| (a DOMRect representing the on-screen keyboard rectangle), and |lv| (a DOMRect representing the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> rectangle) as inputs, run the following steps:
+                    To set the virtual keyboard bounding rect, with |keyboard| (a {{VirtualKeyboard}}), |osk| (a DOMRect representing the on-screen keyboard rectangle), and |lv| (a DOMRect representing the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> rectangle) as inputs, run the following steps:
                     <ol>
-                        <li>
-                            Let |osk| be the on-screen keyboard rectangle that is the result of running the algorithm in {{VirtualKeyboard/show()}} or {{VirtualKeyboard/hide()}} on [=this=].
-                        </li>
-                        <li>
-                            Let |lv| be the [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> that is the result of running the algorithm in {{VirtualKeyboard/show()}} or {{VirtualKeyboard/hide()}} on [=this=].
-                        </li>
                         <li>
                             Map |osk| to the coordinate space of |lv|.
                         </li>
@@ -217,13 +211,13 @@
                             Map |bounds| to the coordinate space of |lv|.
                         </li>
                         <li>
-                            Return |bounds|.
+                            Set |keyboard|'s associated {{VirtualKeyboard/boundingRect}} to |bounds|.
                         </li>
                     </ol>
                </p>
             </p>
             <p>
-                The {{VirtualKeyboard/boundingRect}} getter steps are to return [=this=]'s </a>{{VirtualKeyboard/boundingRect}}.
+                The {{VirtualKeyboard/boundingRect}} getter steps are to return [=this=]'s associated {{VirtualKeyboard/boundingRect}}.
             </p>
             </dd>
             <dt>
