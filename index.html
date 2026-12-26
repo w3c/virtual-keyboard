@@ -103,9 +103,9 @@
         <p>
             A {{DOMRect}}, initially has zero values.
         </p>
-        <dfn>overlaysContent</dfn>
+        <dfn>overlays content flag</dfn>
         <p>
-            A boolean, initially `false`. When this attribute is set to `true`, a user agent MUST NOT resize its [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> or <a href="https://wicg.github.io/visual-viewport/#dom-visualviewport">visual viewport</a>.
+            A boolean, initially `false`. When this flag is set to `true`, a user agent MUST NOT resize its [=document=]'s <a href="https://drafts.csswg.org/css2/#viewport">viewport</a> or <a href="https://wicg.github.io/visual-viewport/#dom-visualviewport">visual viewport</a>.
         </p>
         <dl>
             <dt>
@@ -182,10 +182,10 @@
             </dt>
             <dd>
               <p>
-                The {{VirtualKeyboard/overlaysContent}} getter steps are to return [=this=]'s {{VirtualKeyboard/overlaysContent}}.
+                The {{VirtualKeyboard/overlaysContent}} getter steps are to return [=this=]'s [=VirtualKeyboard/overlays content flag=].
               </p>
               <p>
-                The {{VirtualKeyboard/overlaysContent}} setter steps are to set [=this=]'s {{VirtualKeyboard/overlaysContent}} to the given value.
+                The {{VirtualKeyboard/overlaysContent}} setter steps are to set [=this=]'s [=VirtualKeyboard/overlays content flag=] to the given value.
               </p>
             </dd>
             <dt>
